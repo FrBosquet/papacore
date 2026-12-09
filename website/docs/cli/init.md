@@ -9,12 +9,10 @@ Initialize a new Papacore project with all necessary files and configuration.
 ## Usage
 
 ```bash
-npm create papacore@latest [project-name]
-# or
-pnpm create papacore@latest [project-name]
+npx papacore@latest init [project-name]
 ```
 
-If you don't provide a project name, you'll be prompted to enter one.
+If you don't provide a project name, you'll be prompted to enter one. Use `--no-tooling` to skip creating `.vscode/settings.json`.
 
 ## What It Creates
 
@@ -24,19 +22,6 @@ The `init` command scaffolds a complete Papacore project:
 my-project/
 ├── src/
 │   ├── Datacore/
-│   │   ├── components/shared/
-│   │   │   ├── button.tsx           # Button component
-│   │   │   ├── button.stories.tsx   # Button stories
-│   │   │   ├── dialog.tsx           # Dialog component
-│   │   │   ├── dialog.stories.tsx   # Dialog stories
-│   │   │   ├── link.tsx             # Link component
-│   │   │   └── link.stories.tsx     # Link stories
-│   │   ├── utils/
-│   │   │   ├── classMerge.ts        # Class merging utility
-│   │   │   ├── classVariants.ts     # CVA-like variants
-│   │   │   ├── files.ts             # File operations
-│   │   │   ├── markdown.ts          # Markdown helpers
-│   │   │   └── time.ts              # Time formatting
 │   │   └── views/
 │   │       └── Sample.tsx           # Example view
 │   ├── dc.d.ts                      # Datacore types
@@ -46,7 +31,6 @@ my-project/
 ├── babel.config.js                  # Babel config
 ├── tailwind.config.js               # Tailwind config
 ├── tsconfig.json                    # TypeScript config
-├── biome.json                       # Biome config
 ├── postcss.config.js                # PostCSS config
 ├── .gitignore
 └── package.json
@@ -56,13 +40,13 @@ my-project/
 
 ### Dependencies
 
-None - Papacore projects are self-contained
+- `@blacksmithgu/datacore` - Datacore types
 
 ### Dev Dependencies
 
 - `papacore` - The Papacore build system
-- `typescript` - TypeScript compiler
-- `@preact/signals` - Reactive state management
+- `preact`, `typescript`, `@types/node`
+- `tailwindcss`, `@tailwindcss/postcss`, `postcss`, `postcss-cli`
 
 ## Configuration Files
 
@@ -88,12 +72,9 @@ TypeScript configuration:
 - Target: ES2022
 - Strict type checking enabled
 
-### biome.json
+### Biome (optional)
 
-Biome linter and formatter configuration:
-- Consistent code style
-- Catches common errors
-- Integrates with VS Code
+Biome is not included by default. To add its config, run `papacore install biome` (and `npm i -D @biomejs/biome`).
 
 ## Next Steps
 
@@ -121,7 +102,8 @@ After initializing a project:
 
 After initialization, you can:
 
-- Add more components to `src/Datacore/components/`
+- Install components and utilities with `papacore install <item>`
+- Add your own components to `src/Datacore/components/`
 - Create new views in `src/Datacore/views/`
 - Customize Tailwind theme in `tailwind.config.js`
 - Add utilities to `src/Datacore/utils/`

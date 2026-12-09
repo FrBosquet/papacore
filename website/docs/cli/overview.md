@@ -8,11 +8,13 @@ Papacore provides a command-line interface (CLI) to manage your development work
 
 ## Installation
 
-The Papacore CLI is installed automatically when you create a new project:
+Create a new project with:
 
 ```bash
-npm create papacore@latest
+npx papacore@latest init my-project
 ```
+
+The CLI is installed in the project as a dev dependency.
 
 In your project, the CLI is available via npm/pnpm scripts:
 
@@ -37,14 +39,14 @@ npm run build
 
 ### Utility Commands
 
-- **`papacore scan`** - Scan vault for dependencies
-- **`papacore install`** - Install built files to vault
-- **`papacore copy`** - Copy utilities to your project
-- **`papacore theme`** - Generate theme color definitions
+- **`papacore install [item]`** - Install a component, utility, view or tooling item (no argument lists them)
+- **`papacore copy`** - Copy built files to your vault (`-y` skips confirmation)
+- **`papacore theme set-color <name> <hex>`** - Generate theme color shades
+- **`papacore update-cli`** - Update the globally installed CLI
 
-### Code Generation Commands
+### Views
 
-- **`papacore view`** - Generate a new view component
+- **`papacore view list`** / **`add <Name>`** / **`copy`** - List views, create a new one, or copy a view snippet
 
 ## Getting Help
 
@@ -70,10 +72,11 @@ papacore --version
 
 ```bash
 # Create project
-npm create papacore@latest my-project
+npx papacore@latest init my-project
 
-# Navigate to project
+# Navigate to project and install dependencies
 cd my-project
+npm install
 
 # Configure vault path
 npm run config
@@ -90,7 +93,7 @@ npm run dev
 
 # Make changes to your components in src/
 # Changes automatically rebuild and sync to vault
-# Obsidian hot-reloads automatically
+# Datacore is reloaded through the Obsidian CLI
 ```
 
 ### Building for Production
@@ -99,8 +102,8 @@ npm run dev
 # Build once
 npm run build
 
-# Or build and install to vault
-npm run build
+# Then copy the built files to the vault
+npm run copy
 ```
 
 ## Next Steps

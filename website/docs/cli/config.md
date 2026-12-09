@@ -36,7 +36,7 @@ The command creates or updates `papacore.json` in your project root:
 
 ```json
 {
-  "vaultPath": "/Users/you/Documents/MyVault"
+  "targetVault": "/Users/you/Documents/MyVault"
 }
 ```
 
@@ -69,9 +69,8 @@ C:\Users\john\Documents\MyVault
 
 The vault path is used by:
 
-- `papacore install` - Copies built files to `[vault]/Datacore/`
+- `papacore copy` - Copies built files to `[vault]/Datacore/`
 - [`papacore dev`](./dev.md) - Auto-installs during development
-- `papacore scan` - Scans vault for dependencies
 
 ## Manual Configuration
 
@@ -79,7 +78,7 @@ Instead of using the interactive command, you can manually create or edit `papac
 
 ```json
 {
-  "vaultPath": "/path/to/your/vault"
+  "targetVault": "/path/to/your/vault"
 }
 ```
 

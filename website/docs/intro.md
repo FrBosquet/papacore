@@ -36,34 +36,31 @@ Papacore lets you write components for Datacore as if you were building a regula
 Create a new Papacore project:
 
 ```bash
-npm create papacore@latest my-datacore-project
-# or
-pnpm create papacore@latest my-datacore-project
+npx papacore@latest init my-datacore-project
+cd my-datacore-project
+npm install
 ```
 
-Navigate to your project and start development:
+Set your vault path and start development:
 
 ```bash
-cd my-datacore-project
+npm run config
 npm run dev
-# or
-pnpm dev
 ```
 
 This will:
 1. Build your components
 2. Transform them to Datacore format
-3. Install them to your vault
-4. Watch for changes and hot-reload
+3. Copy them to your vault
+4. Watch for changes and reload the Datacore plugin through the Obsidian CLI
 
 ## What You Get
 
 A Papacore project includes:
 
-- **Starter Components**: Pre-built button, dialog, and link components
-- **Utilities**: Helper functions for class merging, file operations, markdown processing, and time formatting
-- **Example View**: A sample "Today" view to get you started
-- **Full Config**: TypeScript, Tailwind, Babel, and Biome configured and ready
+- **Example View**: A `Sample` view to get you started
+- **On-demand components and utilities**: Add button, dialog, link, classMerge and more with `papacore install`
+- **Full Config**: TypeScript, Tailwind and Babel configured and ready (Biome is available with `papacore install biome`)
 - **Type Definitions**: Full type safety for Datacore APIs
 
 ## Next Steps

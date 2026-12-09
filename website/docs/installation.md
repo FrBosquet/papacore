@@ -17,25 +17,21 @@ Before you start, make sure you have:
 
 ## Creating a New Project
 
-The easiest way to create a Papacore project is using the `create` command:
+Create a project with the `init` command:
 
 ```bash
-npm create papacore@latest my-project
-```
-
-Or with pnpm:
-
-```bash
-pnpm create papacore@latest my-project
+npx papacore@latest init my-project
+cd my-project
+npm install
 ```
 
 This will:
 
 1. Create a new directory called `my-project`
 2. Set up the project structure
-3. Install dependencies
-4. Create example components and views
-5. Set up configuration files
+3. Create the Sample view, styles and configuration files
+
+Components and utilities are installed on demand with `papacore install` (run it without arguments to list them).
 
 ## Project Structure
 
@@ -45,17 +41,8 @@ After initialization, your project will look like this:
 my-project/
 ├── src/
 │   ├── Datacore/
-│   │   ├── components/
-│   │   │   └── shared/          # Reusable components
-│   │   │       ├── button.tsx
-│   │   │       ├── dialog.tsx
-│   │   │       └── link.tsx
-│   │   ├── utils/               # Utility functions
-│   │   │   ├── classMerge.ts
-│   │   │   ├── classVariants.ts
-│   │   │   ├── files.ts
-│   │   │   ├── markdown.ts
-│   │   │   └── time.ts
+│   │   ├── components/          # Added with `papacore install`
+│   │   ├── utils/               # Added with `papacore install`
 │   │   └── views/               # Datacore views
 │   │       └── Sample.tsx
 │   ├── dc.d.ts                  # Datacore type definitions
@@ -64,7 +51,7 @@ my-project/
 ├── babel.config.js
 ├── tailwind.config.js
 ├── tsconfig.json
-├── biome.json
+├── postcss.config.js
 └── package.json
 ```
 
@@ -90,7 +77,7 @@ Alternatively, you can manually create `papacore.json`:
 
 ```json
 {
-  "vaultPath": "/path/to/your/obsidian/vault"
+  "targetVault": "/path/to/your/obsidian/vault"
 }
 ```
 
@@ -98,10 +85,12 @@ Alternatively, you can manually create `papacore.json`:
 
 Papacore generates a CSS file that needs to be enabled in Obsidian:
 
-1. The CSS file is located at: `[your-vault]/Datacore/papacore.css`
+1. `papacore dev` copies the CSS file to: `[your-vault]/.obsidian/snippets/papacore.css`
 2. In Obsidian, go to **Settings → Appearance → CSS Snippets**
 3. Click the refresh icon
 4. Enable the `papacore` snippet
+
+Biome (linting/formatting) is not part of the default project. Add it with `papacore install biome`.
 
 ## Development Workflow
 
@@ -118,7 +107,7 @@ This will:
 - Transform them to Datacore format
 - Copy them to your vault
 - Watch for file changes
-- Hot-reload in Obsidian when you save
+- Reload the Datacore plugin in Obsidian after each rebuild (via the Obsidian CLI)
 
 ## Building for Production
 

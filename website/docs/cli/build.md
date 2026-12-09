@@ -122,7 +122,7 @@ The build command reads configuration from `papacore.json`:
 
 ```json
 {
-  "vaultPath": "/path/to/vault"
+  "targetVault": "/path/to/vault"
 }
 ```
 

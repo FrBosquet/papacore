@@ -22,12 +22,12 @@ pnpm dev
 
 ## What It Does
 
-The `dev` command runs three processes simultaneously:
+The `dev` command requires the Obsidian CLI (`obsidian` on your PATH) and asks for confirmation before copying files to your vault. It runs these steps:
 
 1. **Build**: Transforms your TypeScript/Preact components to Datacore format
 2. **Watch**: Monitors your `src/` directory for file changes
 3. **Install**: Copies built files to your vault
-4. **Hot-Reload**: Updates timestamps to trigger Obsidian reload
+4. **Hot-Reload**: Reloads the Datacore plugin through the Obsidian CLI after each rebuild
 
 ## Features
 
@@ -41,10 +41,10 @@ When you save any file in `src/`, Papacore:
 
 ### Hot Reloading
 
-For view files (`.tsx` files in `src/Datacore/views/`):
-- Papacore updates a timestamp in the markdown file
-- Obsidian detects the change and reloads the view
-- You see your changes immediately without manual refresh
+After each rebuild:
+- Papacore runs `obsidian plugin:reload id=datacore`
+- Datacore re-renders your views
+- You see your changes without manual refresh
 
 ### CSS Processing
 
@@ -114,7 +114,7 @@ Dev mode is optimized for speed:
 If changes don't appear in Obsidian:
 
 1. Check the terminal for build errors
-2. Verify `papacore.json` has correct `vaultPath`
+2. Verify `papacore.json` has correct `targetVault`
 3. Make sure the CSS snippet is enabled in Obsidian
 4. Try reloading Obsidian manually
 
