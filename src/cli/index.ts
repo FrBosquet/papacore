@@ -33,7 +33,7 @@ program
 program
   .command('init [project-name]')
   .description('Create a new Papacore project')
-  .option('--no-tooling', 'Skip installing biome and vscode settings')
+  .option('--no-tooling', 'Skip installing VS Code settings')
   .action((projectName, options) => initCommand(projectName, options));
 
 // Install command
@@ -66,15 +66,6 @@ program
   .command('config')
   .description('Configure vault path and other settings')
   .action(configCommand);
-
-// Generate icons - not yet implemented
-program
-  .command('generate-icons')
-  .description('Generate icon type definitions')
-  .action(() => {
-    console.log('Generating icons...');
-    console.log('(Command not yet implemented)');
-  });
 
 // Build CSS command
 program

@@ -100,7 +100,7 @@ export const REGISTRY: Record<string, InstallableItem> = {
   // Tooling
   biome: {
     name: 'biome',
-    description: 'Biome configuration for linting and formatting',
+    description: 'Biome config for linting/formatting (also run: npm i -D @biomejs/biome)',
     category: 'tooling',
     sourcePath: 'config/biome.json',
     targetPath: 'biome.json',

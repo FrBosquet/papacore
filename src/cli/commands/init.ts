@@ -74,15 +74,8 @@ export async function initCommand(
       }
     }
 
-    // Optionally install tooling (biome and vscode settings)
+    // Optionally install editor tooling (VS Code settings for Tailwind IntelliSense)
     if (installTooling) {
-      // Copy biome.json
-      const biomeSrc = path.join(configTemplateDir, 'biome.json');
-      const biomeDest = path.join(targetDir, 'biome.json');
-      if (fs.existsSync(biomeSrc)) {
-        fs.copyFileSync(biomeSrc, biomeDest);
-      }
-
       // Copy .vscode settings
       const vscodeTemplateDir = path.join(templatesDir, 'vscode');
       const targetVscodeDir = path.join(targetDir, '.vscode');
@@ -151,9 +144,6 @@ A Datacore component library built with Papacore.
 - \`pnpm run dev\` - Build, watch, and auto-install to vault
 - \`pnpm run build\` - Build once
 - \`pnpm run config\` - Configure vault path
-- \`pnpm run scan\` - Scan vault for dependencies
-- \`pnpm run lint\` - Lint code with Biome
-- \`pnpm run format\` - Format code with Biome
 
 ## Project Structure
 

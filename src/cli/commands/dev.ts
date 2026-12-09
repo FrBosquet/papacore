@@ -32,7 +32,7 @@ export async function devCommand(): Promise<void> {
       [
         `Files will be automatically copied from ${paths.distDir} to ${targetVault}.`,
         'Existing vault files with the same paths will be overwritten, but markdown files that require Datacore views will NOT be modified.',
-        'Papacore will also call onsidian plugin:reload id=datacore on changes.',
+        'Papacore will also call obsidian plugin:reload id=datacore on changes.',
       ].join('\n')
     );
 
