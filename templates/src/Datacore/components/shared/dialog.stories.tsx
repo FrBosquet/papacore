@@ -43,7 +43,7 @@ export const DialogStories = () => {
       <div className="flex items-center gap-2">
         <Dialog
           title="Confirmation"
-          icon="alert-circle"
+          icon="circle-alert"
           dialogRef={customDialog.ref}
           triggerProps={{
             variant: 'warning',

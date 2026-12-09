@@ -1,0 +1,20 @@
+{
+  "//": "Editor-only config so template sources are type-checked like a user project. Not copied by init/install.",
+  "extends": "../config/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "jest"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "papacore": [
+        "../../papacore.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "./**/*",
+    "../../papacore.d.ts"
+  ]
+}

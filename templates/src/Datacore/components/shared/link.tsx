@@ -1,4 +1,4 @@
-import type { Link } from "@blacksmithgu/datacore";
+import type { Link as DatacoreLink } from "@blacksmithgu/datacore";
 import type { ComponentChildren } from "preact";
 import { classMerge } from "../../utils/classMerge";
 import { classVariants } from "../../utils/classVariants";
@@ -20,7 +20,7 @@ export type Props = {
   size?: Parameters<typeof getVariant>[1]
 } & (
     { path: string, link?: never } |
-    { path?: never, link: Link }
+    { path?: never, link: DatacoreLink }
   )
 
 export const Link = ({
