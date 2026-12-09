@@ -31,7 +31,7 @@ The `build` command:
 3. **Compiles** each file with Babel, using your project's `babel.config.js`
 4. **Writes** `.tsx` files as `.jsx` and `.ts` files as `.js` in `dist/`, mirroring the `src/` structure
 5. **Generates** a `.md` file next to the compiled `.jsx` for each `.stories.tsx` file
-6. **Builds the CSS** by running your `build:css` script (`pnpm run build:css`)
+6. **Builds the CSS** by running PostCSS on `src/styles.css`
 
 `build` only writes to `dist/`. It does not touch your vault; use [`papacore copy`](#after-building) for that.
 
@@ -73,13 +73,13 @@ For `src/Datacore/components/shared/button.stories.tsx`, the build writes both `
 
 ### CSS Processing
 
-The build runs the `build:css` script from your `package.json`. In the default template that is:
+Papacore runs `postcss-cli` directly with Node (your project's copy, or the one bundled with papacore), so it works the same with npm, yarn or pnpm. It is equivalent to:
 
 ```bash
-postcss src/styles.css -o dist/styles.css --minify
+postcss src/styles.css -o dist/styles.css
 ```
 
-This processes `src/styles.css` through Tailwind (via `@tailwindcss/postcss`) and writes the minified result to `dist/styles.css`. A CSS error is logged but does not fail the build.
+This processes `src/styles.css` through Tailwind (via `@tailwindcss/postcss` and your `postcss.config.js`) and writes the result to `dist/styles.css`. A CSS error is logged but does not fail the build. `papacore build-css` runs only this step.
 
 ## Output Structure
 
@@ -147,8 +147,7 @@ Verify:
 
 Ensure:
 - `src/styles.css` exists
-- Your `package.json` has a `build:css` script and `pnpm` is installed
-- The PostCSS config is present
+- `postcss.config.js` is present and `@tailwindcss/postcss` is installed in your project
 
 ## Related Commands
 

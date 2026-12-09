@@ -1,5 +1,6 @@
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 import { ensureDir } from '../utils.js';
 
@@ -39,7 +40,8 @@ export class CSSBuilder {
 
       ensureDir(this.distDir);
 
-      execSync(`pnpm exec postcss ${inputPath} -o ${outputPath} --minify`, {
+      // Run postcss-cli with Node directly so it works with npm, yarn or pnpm.
+      execFileSync(process.execPath, [this.resolvePostcssCli(), inputPath, '-o', outputPath], {
         stdio: 'inherit',
         cwd: this.projectRoot,
       });
@@ -55,6 +57,25 @@ export class CSSBuilder {
     } catch (error) {
       console.error('Error building CSS:', (error as Error).message);
     }
+  }
+
+  /**
+   * Locate the postcss-cli entry point, preferring the project's own copy
+   * and falling back to the one bundled with papacore.
+   */
+  private resolvePostcssCli(): string {
+    const bases = [path.join(this.projectRoot, 'package.json'), import.meta.url];
+    for (const base of bases) {
+      try {
+        const pkgPath = createRequire(base).resolve('postcss-cli/package.json');
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
+        const bin = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin.postcss;
+        return path.join(path.dirname(pkgPath), bin);
+      } catch {
+        // try next location
+      }
+    }
+    throw new Error('postcss-cli not found. Install it with: npm install -D postcss-cli');
   }
 
   /**

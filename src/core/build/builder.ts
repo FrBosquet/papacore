@@ -1,8 +1,8 @@
 import { transformFileSync } from '@babel/core';
-import { execSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import { createRequire } from 'node:module';
 import * as path from 'node:path';
+import { CSSBuilder } from '../css/tailwind.js';
 import { ensureDir } from '../utils.js';
 
 const require = createRequire(import.meta.url);
@@ -125,35 +125,14 @@ export class Builder {
    * Build Tailwind CSS
    */
   buildCSS(): void {
-    if (this.verbose) {
-      console.log('Building CSS...');
-    }
-
-    try {
-      execSync('pnpm run build:css', { stdio: 'inherit', cwd: this.projectRoot });
-
-      if (this.verbose) {
-        console.log('CSS built successfully!');
-      }
-
-      // Copy CSS to vault .obsidian/snippets if target vault is set
-      if (this.targetVault) {
-        const cssPath = path.join(this.distDir, 'styles.css');
-        if (fs.existsSync(cssPath)) {
-          const snippetsDir = path.join(this.targetVault, '.obsidian', 'snippets');
-          ensureDir(snippetsDir);
-          const targetPath = path.join(snippetsDir, 'papacore.css');
-          fs.copyFileSync(cssPath, targetPath);
-
-          if (this.verbose) {
-            console.log('CSS copied to .obsidian/snippets/papacore.css');
-          }
-        }
-      }
-    } catch (error) {
-      console.error('Error building CSS:', (error as Error).message);
-    }
+    new CSSBuilder({
+      projectRoot: this.projectRoot,
+      distDir: this.distDir,
+      targetVault: this.targetVault,
+      verbose: this.verbose,
+    }).build();
   }
+
 
   /**
    * Compile a single file.
