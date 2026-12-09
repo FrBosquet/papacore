@@ -10,10 +10,19 @@ Safely merge Tailwind CSS classes without conflicts.
 
 `classMerge` is a utility function that intelligently combines CSS class names, preventing Tailwind class conflicts. When multiple classes affect the same property, the last one wins.
 
+## Installation
+
+```bash
+npx papacore install classMerge
+```
+
+This copies the utility to `src/Datacore/utils/classMerge.ts`. Import it with a relative path (there is no `@/` alias).
+
 ## Usage
 
 ```tsx
-import { classMerge } from '@/utils/classMerge';
+// src/Datacore/views/MyView.tsx
+import { classMerge } from '../utils/classMerge';
 
 const className = classMerge('text-red-500', 'text-blue-500');
 // Result: 'text-blue-500' (blue wins)
@@ -153,8 +162,10 @@ classMerge('text-lg', false, null, undefined, 'font-bold')
 `classMerge` works perfectly with `classVariants`:
 
 ```tsx
-import { classMerge } from '@/utils/classMerge';
-import { classVariants } from '@/utils/classVariants';
+// src/Datacore/components/shared/my-button.tsx
+// classVariants is installed with: npx papacore install classVariants
+import { classMerge } from '../../utils/classMerge';
+import { classVariants } from '../../utils/classVariants';
 
 const buttonVariants = classVariants({
   base: 'px-4 py-2 rounded',

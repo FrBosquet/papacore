@@ -12,7 +12,9 @@ Build your project once without watching for changes.
 papacore build
 ```
 
-Or via npm/pnpm scripts:
+The command takes no flags. Run it from the project root.
+
+Or via the `build` script in your `package.json`:
 
 ```bash
 npm run build
@@ -24,107 +26,89 @@ pnpm build
 
 The `build` command:
 
-1. **Reads** all files from `src/Datacore/`
-2. **Transforms** TypeScript and JSX to JavaScript
-3. **Converts** imports/exports to Datacore's `dc.require` format
-4. **Processes** CSS through Tailwind
-5. **Outputs** transformed files to `dist/`
+1. **Cleans** the `dist/` directory
+2. **Reads** every `.ts` and `.tsx` file under `src/` (`.d.ts` files are skipped)
+3. **Compiles** each file with Babel, using your project's `babel.config.js`
+4. **Writes** `.tsx` files as `.jsx` and `.ts` files as `.js` in `dist/`, mirroring the `src/` structure
+5. **Generates** a `.md` file next to the compiled `.jsx` for each `.stories.tsx` file
+6. **Builds the CSS** by running your `build:css` script (`pnpm run build:css`)
+
+`build` only writes to `dist/`. It does not touch your vault; use [`papacore copy`](#after-building) for that.
 
 ## Build Process
+
+The Babel plugins that ship with Papacore do three things: strip TypeScript types, rewrite imports/exports to Datacore's `dc.require` notation, and prefix React/Preact hooks with `dc.`. JSX is not converted; Datacore handles it.
 
 ### Component Transformation
 
 **Input** (`src/Datacore/components/shared/button.tsx`):
 ```tsx
-import { ComponentChildren } from 'preact';
+import type { ComponentChildren } from 'preact';
+import { classMerge } from '../../utils/classMerge';
 
 export function Button({ children }: { children: ComponentChildren }) {
-  return <button className="px-4 py-2">{children}</button>;
+  return <button className={classMerge('px-4 py-2')}>{children}</button>;
 }
 ```
 
-**Output** (`dist/components/shared/button.jsx`):
-```js
-const { ComponentChildren } = dc.api;
+**Output** (`dist/Datacore/components/shared/button.jsx`):
+```jsx
+const { classMerge } = await dc.require('Datacore/utils/classMerge.js');
 
-const Button = ({ children }) => {
-  return dc.h('button', { className: 'px-4 py-2' }, children);
-};
+function Button({ children }) {
+  return <button className={classMerge('px-4 py-2')}>{children}</button>;
+}
 
 return { Button };
 ```
 
-### View Transformation
+- Type-only imports and imports from `react`, `preact` and `preact/hooks` are removed.
+- Relative imports become paths relative to the `dist/` root, with the output extension (`.jsx` / `.js`).
+- Every named export is collected into the final `return { ... }`.
+- Hooks such as `useState` and `useEffect` become `dc.useState` and `dc.useEffect`.
 
-**Input** (`src/Datacore/views/Sample.tsx`):
-```tsx
-import { Button } from '@/components/shared/button';
+### Story Files
 
-export default function Sample() {
-  return <div><Button>Click me</Button></div>;
-}
-```
-
-**Output** (`dist/views/Sample.jsx`):
-```js
-const { Button } = await dc.require('Datacore/components/shared/button');
-
-return async () => {
-  return dc.h('div', null, dc.h(Button, null, 'Click me'));
-};
-```
+For `src/Datacore/components/shared/button.stories.tsx`, the build writes both `button.stories.jsx` and `button.stories.md` in `dist/Datacore/components/shared/`. The markdown file contains a `datacorejsx` block that loads and renders the story component.
 
 ### CSS Processing
 
-**Input** (`src/styles.css`):
-```css
-@import "tailwindcss";
+The build runs the `build:css` script from your `package.json`. In the default template that is:
 
-.custom-class {
-  @apply text-blue-500 font-bold;
-}
+```bash
+postcss src/styles.css -o dist/styles.css --minify
 ```
 
-**Output** (`dist/papacore.css`):
-```css
-/* Tailwind utilities + your custom classes */
-.text-blue-500 { color: rgb(59 130 246); }
-.font-bold { font-weight: 700; }
-.custom-class { color: rgb(59 130 246); font-weight: 700; }
-/* ... */
-```
+This processes `src/styles.css` through Tailwind (via `@tailwindcss/postcss`) and writes the minified result to `dist/styles.css`. A CSS error is logged but does not fail the build.
 
 ## Output Structure
 
-After building, `dist/` mirrors your `src/Datacore/` structure:
+After building, `dist/` mirrors your `src/` structure:
 
 ```
 dist/
-├── components/
-│   └── shared/
-│       ├── button.jsx
-│       ├── dialog.jsx
-│       └── link.jsx
-├── utils/
-│   ├── classMerge.js
-│   ├── classVariants.js
-│   ├── files.js
-│   ├── markdown.js
-│   └── time.js
-├── views/
-│   └── Sample.jsx
-└── papacore.css
+├── Datacore/
+│   ├── components/
+│   │   └── shared/
+│   │       ├── button.jsx
+│   │       ├── button.stories.jsx
+│   │       ├── button.stories.md
+│   │       ├── dialog.jsx
+│   │       └── link.jsx
+│   ├── utils/
+│   │   ├── classMerge.js
+│   │   ├── classVariants.js
+│   │   ├── files.js
+│   │   ├── markdown.js
+│   │   └── time.js
+│   └── views/
+│       └── Sample.jsx
+└── styles.css
 ```
 
-## Build Options
+## Configuration
 
-The build command reads configuration from `papacore.json`:
-
-```json
-{
-  "targetVault": "/path/to/vault"
-}
-```
+The build is driven by the `babel.config.js` and `src/styles.css` (plus PostCSS config) in your project. `papacore.json` is not needed to build; it only stores the vault path used by `dev` and `copy`.
 
 ## When to Use
 
@@ -135,52 +119,36 @@ Use `build` instead of `dev` when:
 - **Debugging**: Inspecting transformed code
 - **One-off**: Not actively developing
 
-Use `dev` for regular development work.
-
-## Build Performance
-
-Build time depends on:
-
-- Number of components
-- Size of CSS file
-- Complexity of transformations
-
-Typical build times:
-- Small project (5-10 files): < 1 second
-- Medium project (20-50 files): 1-3 seconds
-- Large project (100+ files): 3-5 seconds
+Use [`dev`](./dev.md) for regular development work.
 
 ## After Building
 
 After building, you can:
 
-1. **Inspect output** in `dist/` directory
-2. **Install to vault** with `papacore install`
-3. **Test in Obsidian** by opening view files
+1. **Inspect output** in the `dist/` directory
+2. **Copy to your vault** with `papacore copy` (add `-y` to skip the overwrite confirmation)
+3. **Test in Obsidian** by opening the notes that use your views
 
 ## Troubleshooting
 
 ### Build Fails
 
-Check for:
-- TypeScript errors in your code
-- Invalid JSX syntax
-- Missing imports
-- Incorrect file paths
+A file that fails to compile is reported as `[!]` with the Babel error message. Check for:
+- TypeScript or JSX syntax errors in your code
+- Invalid Babel config
 
 ### Output Incorrect
 
 Verify:
-- Babel config is correct
-- File paths use correct separators
-- Imports use proper aliases (`@/` for `src/Datacore/`)
+- `babel.config.js` lists the Papacore Babel plugins
+- Imports use relative paths (there is no `@/` alias)
 
 ### CSS Not Processing
 
 Ensure:
-- `styles.css` exists in `src/`
-- Tailwind config is valid
-- PostCSS config is present
+- `src/styles.css` exists
+- Your `package.json` has a `build:css` script and `pnpm` is installed
+- The PostCSS config is present
 
 ## Related Commands
 

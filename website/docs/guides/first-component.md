@@ -13,6 +13,14 @@ Before starting, make sure you have:
 - [Installed Papacore](../installation.md)
 - [Configured your vault path](../cli/config.md)
 - Started development mode (`npm run dev`)
+- Installed the utilities and component this guide uses:
+
+```bash
+npx papacore install classVariants   # also installs classMerge
+npx papacore install button
+```
+
+Imports use relative paths: Papacore has no `@/` alias.
 
 ## Creating a Simple Component
 
@@ -61,7 +69,7 @@ Check your terminal for build confirmation:
 Create or update a view file: `src/Datacore/views/MyView.tsx`
 
 ```tsx
-import { Card } from '@/components/shared/card';
+import { Card } from '../components/shared/card';
 
 export default function MyView() {
   return (
@@ -96,7 +104,7 @@ Let's improve our Card with better Tailwind styling:
 
 ```tsx
 import type { ComponentChildren } from 'preact';
-import { classMerge } from '@/utils/classMerge';
+import { classMerge } from '../../utils/classMerge';
 
 export type CardProps = {
   title?: string;
@@ -139,8 +147,8 @@ Let's add visual variants using the `classVariants` utility:
 
 ```tsx
 import type { ComponentChildren } from 'preact';
-import { classMerge } from '@/utils/classMerge';
-import { classVariants } from '@/utils/classVariants';
+import { classMerge } from '../../utils/classMerge';
+import { classVariants } from '../../utils/classVariants';
 
 const cardVariants = classVariants({
   base: 'rounded-lg border p-6',
@@ -218,7 +226,7 @@ Let's add a collapsible Card:
 ```tsx
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { classMerge } from '@/utils/classMerge';
+import { classMerge } from '../../utils/classMerge';
 import { Button } from './button';
 
 export type CardProps = {

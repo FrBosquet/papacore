@@ -6,10 +6,19 @@ sidebar_position: 1
 
 A flexible button component with variants, sizes, icons, and loading states.
 
+## Installation
+
+```bash
+npx papacore install button
+```
+
+This copies `button.tsx` and `button.stories.tsx` to `src/Datacore/components/shared/`, along with the `classMerge` and `classVariants` utilities it depends on.
+
 ## Basic Usage
 
 ```tsx
-import { Button } from '@/components/shared/button';
+// src/Datacore/views/MyView.tsx
+import { Button } from '../components/shared/button';
 
 export default function MyView() {
   return <Button>Click me</Button>;
@@ -159,7 +168,7 @@ Specify HTML button types:
 ## Complete Example
 
 ```tsx
-import { Button } from '@/components/shared/button';
+import { Button } from '../components/shared/button';
 import { useState } from 'preact/hooks';
 
 export default function CompleteExample() {
