@@ -1,15 +1,13 @@
-import * as path from 'node:path';
 import { Installer } from '../../core/build/installer.js';
-import { loadConfig } from '../../core/utils.js';
+import { getProjectPaths, loadConfig } from '../../core/utils.js';
 import { logger } from '../utils/logger.js';
 
 export async function copyCommand(options?: { skipConfirmation?: boolean }): Promise<void> {
   try {
-    const projectRoot = process.cwd();
-    const distDir = path.join(projectRoot, 'dist');
+    const { distDir, configPath } = getProjectPaths(process.cwd());
 
     // Load config
-    const config = loadConfig(projectRoot);
+    const config = loadConfig(configPath);
 
     if (!config.targetVault) {
       logger.error('No target vault configured');

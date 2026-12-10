@@ -12,6 +12,7 @@ export default {
       {
         useESM: true,
         tsconfig: {
+          rootDir: '.',
           target: 'ES2022',
           module: 'ES2022',
           lib: ['ES2022'],
