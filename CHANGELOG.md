@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [v0.2.4](https://github.com/FrBosquet/papacore/compare/v0.2.3...v0.2.4)
+
+- Fix: broken doc examples and remove Docusaurus boilerplate [`d6b9aec`](https://github.com/FrBosquet/papacore/commit/d6b9aecb15fca923f67cadf36a608e1b3ddcde3a)
+- Fix: type errors in template sources [`c615a58`](https://github.com/FrBosquet/papacore/commit/c615a58cec91eb1c7de87bc3d10c9722b2943e96)
+- Update README and docs to match the current CLI and template [`4c908c5`](https://github.com/FrBosquet/papacore/commit/4c908c57af12084f80c155596cced40ea785b438)
+- Build CSS without depending on pnpm [`d207e0b`](https://github.com/FrBosquet/papacore/commit/d207e0b5f1c2ed905f1cfbff57248ba14a73551d)
+- Fix: papacore copy reading the project folder as its config file [`b383a53`](https://github.com/FrBosquet/papacore/commit/b383a532b076515afd46c5dba3003e20a5a74f77)
+- Remove Biome from default template and drop generate-icons command [`f8b07fb`](https://github.com/FrBosquet/papacore/commit/f8b07fbd770627536d5d2c9c053af81d9678e2d5)
+
 #### [v0.2.3](https://github.com/FrBosquet/papacore/compare/v0.2.2...v0.2.3)
+
+> 4 June 2026
 
 - Fix: detect Obsidian CLI without launching the app before dev prompt [`6fee473`](https://github.com/FrBosquet/papacore/commit/6fee4731eba1a325913824067e6d7e6602e4142f)
 
