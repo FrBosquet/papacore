@@ -7,6 +7,21 @@ import { logger } from '../utils/logger.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+/**
+ * Fill package.json.template. The project depends on the papacore version
+ * that created it: a fixed range would go stale on every minor release,
+ * since `^0.x` never crosses minors.
+ */
+export function renderPackageTemplate(
+  template: string,
+  projectName: string,
+  papacoreVersion: string
+): string {
+  return template
+    .replace(/\{\{PROJECT_NAME\}\}/g, projectName)
+    .replace(/\{\{PAPACORE_VERSION\}\}/g, papacoreVersion);
+}
+
 export async function initCommand(
   projectName?: string,
   options?: { noTooling?: boolean }
@@ -88,7 +103,10 @@ export async function initCommand(
     const packageTemplatePath = path.join(templatesDir, 'package.json.template');
     if (fs.existsSync(packageTemplatePath)) {
       const packageTemplate = fs.readFileSync(packageTemplatePath, 'utf-8');
-      const packageJson = packageTemplate.replace(/\{\{PROJECT_NAME\}\}/g, name);
+      const { version } = JSON.parse(
+        fs.readFileSync(path.join(templatesDir, '../package.json'), 'utf-8')
+      );
+      const packageJson = renderPackageTemplate(packageTemplate, name, version);
       fs.writeFileSync(path.join(targetDir, 'package.json'), packageJson);
     }
 
