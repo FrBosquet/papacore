@@ -213,27 +213,29 @@ export default function CompleteExample() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `ComponentChildren` | - | Button content |
-| `variant` | `'default' \| 'secondary' \| 'warning'` | `'default'` | Visual style variant |
+| `variant` | `'default' \| 'secondary' \| 'warning' \| 'ghost'` | `'default'` | Visual style variant |
 | `size` | `'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-xs'` | `'default'` | Button size |
 | `icon` | `IconName` | - | Icon before text |
 | `iconRight` | `IconName` | - | Icon after text |
 | `className` | `string` | - | Additional CSS classes |
-| `onClick` | `() => void` | - | Click handler |
+| `onClick` | `(e: MouseEvent) => void` | - | Click handler |
 | `disabled` | `boolean` | `false` | Disable interaction |
 | `isLoading` | `boolean` | `false` | Show loading state |
 | `tooltip` | `string` | - | Accessible label |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | HTML button type |
 | `label` | `string \| null` | - | Alternative to children |
+| `dataAttributes` | `Record<string, string>` | - | Extra attributes spread on the button, e.g. `{ 'data-id': '1' }` |
+| `form` | `string` | - | Id of the form the button submits when it lives outside of it |
 
 ## Theming
 
-The Button component uses CSS variables from your theme:
+The Button follows your Obsidian theme through the semantic colors defined in the template's `styles.css`, which map to Obsidian's CSS variables:
 
-- `--theme-accent` - Primary button background
-- `--theme-accent-hover` - Primary button hover
-- `--theme-accent-disabled` - Primary button disabled
-- `--theme-contrast` - Secondary button background
-- `--theme-contrast-hover` - Secondary button hover
-- `--theme-contrast-disabled` - Secondary button disabled
+| Variant | Background | Text |
+|---------|------------|------|
+| `default` | `bg-accent` (`--interactive-accent`) | `text-on-accent` (`--text-on-accent`) |
+| `secondary` | `bg-interactive` (`--interactive-normal`) | `text-fg` (`--text-normal`) |
+| `warning` | `bg-danger` (`--background-modifier-error`) | `text-on-accent` |
+| `ghost` | transparent | `text-muted` (`--text-muted`) |
 
-Customize these in your `styles.css` or use the `papacore theme` command to generate them from your Obsidian theme.
+If your project was created before these colors existed, copy the `@theme inline` block from the template's `styles.css` into yours.

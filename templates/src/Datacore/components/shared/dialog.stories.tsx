@@ -1,9 +1,11 @@
+import { Button } from './button'
 import { Dialog, useDialog } from './dialog'
 
 export const DialogStories = () => {
   const basicDialog = useDialog()
   const withIconDialog = useDialog()
   const customDialog = useDialog()
+  const hiddenTriggerDialog = useDialog()
 
   return (
     <>
@@ -25,16 +27,11 @@ export const DialogStories = () => {
           title="Settings"
           icon="settings"
           dialogRef={withIconDialog.ref}
-          triggerProps={{ variant: 'secondary', icon: 'settings' }}
+          triggerProps={{ variant: 'secondary', icon: 'settings', label: 'Settings' }}
         >
           <p>This dialog has an icon in the header.</p>
           <div className="flex flex-col gap-2 pt-2">
-            <button
-              className="bg-theme-accent text-primary-950 px-2 py-1 rounded"
-              onClick={() => withIconDialog.close()}
-            >
-              Save Settings
-            </button>
+            <Button onClick={() => withIconDialog.close()}>Save Settings</Button>
           </div>
         </Dialog>
       </div>
@@ -52,41 +49,36 @@ export const DialogStories = () => {
           }}
         >
           <p>Are you sure you want to delete this item?</p>
-          <p className="text-red-400">This action cannot be undone.</p>
+          <p className="text-error">This action cannot be undone.</p>
           <div className="flex gap-2 pt-4">
-            <button
-              className="bg-red-700 text-red-300 px-3 py-1 rounded hover:bg-red-500"
+            <Button
+              variant="warning"
               onClick={() => {
                 customDialog.close()
                 // Handle delete
               }}
             >
               Delete
-            </button>
-            <button
-              className="bg-primary-800 text-white px-3 py-1 rounded hover:bg-primary-700"
-              onClick={() => customDialog.close()}
-            >
+            </Button>
+            <Button variant="ghost" onClick={() => customDialog.close()}>
               Cancel
-            </button>
+            </Button>
           </div>
         </Dialog>
       </div>
 
       <h2>Programmatic Control:</h2>
       <div className="flex items-center gap-2">
-        <button
-          className="bg-theme-accent text-primary-950 px-2 py-1"
-          onClick={() => basicDialog.open()}
-        >
-          Open Basic Dialog
-        </button>
-        <button
-          className="bg-theme-contrast text-white px-2 py-1"
-          onClick={() => withIconDialog.open()}
-        >
+        <Button onClick={() => basicDialog.open()}>Open Basic Dialog</Button>
+        <Button variant="secondary" onClick={() => withIconDialog.open()}>
           Open Settings Dialog
-        </button>
+        </Button>
+        <Button variant="ghost" onClick={() => hiddenTriggerDialog.open()}>
+          Open dialog without trigger
+        </Button>
+        <Dialog title="No trigger" dialogRef={hiddenTriggerDialog.ref} hideTrigger>
+          <p>This dialog has no trigger button: it is opened with useDialog().open.</p>
+        </Dialog>
       </div>
     </>
   )

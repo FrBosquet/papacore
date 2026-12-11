@@ -21,11 +21,60 @@
   --breakpoint-3xl: 1900px;
 }
 
+/*
+ * Semantic colors mapped to Obsidian's theme variables, so components follow
+ * the user's theme (light/dark, accent color, community themes).
+ * `inline` makes utilities use the Obsidian variable directly: Obsidian
+ * defines them on <body>, not on :root.
+ * Usage: bg-accent, text-on-accent, bg-surface, text-muted, border-border...
+ */
+@theme inline {
+  --color-accent: var(--interactive-accent);
+  --color-accent-hover: var(--interactive-accent-hover);
+  --color-on-accent: var(--text-on-accent);
+
+  --color-interactive: var(--interactive-normal);
+  --color-interactive-hover: var(--interactive-hover);
+
+  --color-surface: var(--background-primary);
+  --color-surface-alt: var(--background-secondary);
+  --color-hover: var(--background-modifier-hover);
+  --color-border: var(--background-modifier-border);
+
+  --color-fg: var(--text-normal);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-link: var(--text-accent);
+  --color-link-hover: var(--text-accent-hover);
+
+  --color-error: var(--text-error);
+  --color-success: var(--text-success);
+  --color-warning: var(--text-warning);
+  --color-danger: var(--background-modifier-error);
+  --color-danger-hover: var(--background-modifier-error-hover);
+}
+
 ::backdrop {
-  background-image: linear-gradient(45deg,
-      var(--color-primary-950),
-      var(--color-primary-700),
-      var(--color-primary-400),
-      var(--color-primary-200));
-  opacity: 0.8;
+  background-color: var(--background-modifier-cover);
+}
+
+/* Toolbar: host injected by <Toolbar> at the top of a note pane */
+.view-content:has(> .pc-toolbar-host) {
+  display: flex;
+  flex-direction: column;
+}
+
+.view-content:has(> .pc-toolbar-host) > :not(.pc-toolbar-host) {
+  min-height: 0;
+}
+
+.pc-toolbar-host {
+  flex-shrink: 0;
+}
+
+.view-content:has(> .markdown-reading-view[style*='display: none'])
+  > .pc-toolbar-host[data-view='reading'],
+.view-content:has(> .markdown-source-view[style*='display: none'])
+  > .pc-toolbar-host[data-view='source'] {
+  display: none;
 }

@@ -251,4 +251,23 @@ describe('classMerge', () => {
       expect(result).not.toContain('px-4');
     });
   });
+
+  describe('conditional classes', () => {
+    it('should ignore false and null arguments', () => {
+      expect(classMerge('h-4', false, null, 'w-4')).toBe('h-4 w-4');
+    });
+  });
+
+  describe('display utilities', () => {
+    it('should let display utilities override each other', () => {
+      expect(classMerge('flex', 'block')).toBe('block');
+      expect(classMerge('inline-flex', 'flex')).toBe('flex');
+    });
+  });
+
+  describe('size utilities', () => {
+    it('should drop height and width when size is set later', () => {
+      expect(classMerge('h-4 w-4', 'size-8')).toBe('size-8');
+    });
+  });
 });

@@ -46,11 +46,11 @@ export const REGISTRY: Record<string, InstallableItem> = {
   },
   files: {
     name: 'files',
-    description: 'Utilities for file and resource path operations',
+    description: 'Utilities for files: get, open in a leaf, trash, sanitize file names',
     category: 'util',
     sourcePath: 'utils/files.ts',
     targetPath: 'utils/files.ts',
-    dependencies: [],
+    dependencies: ['time'],
   },
   time: {
     name: 'time',
@@ -58,6 +58,22 @@ export const REGISTRY: Record<string, InstallableItem> = {
     category: 'util',
     sourcePath: 'utils/time.ts',
     targetPath: 'utils/time.ts',
+    dependencies: [],
+  },
+  frontmatterstate: {
+    name: 'useFrontmatterState',
+    description: 'Hooks to keep a state in a note frontmatter property (useFrontmatterState, useFileFrontmatterState)',
+    category: 'util',
+    sourcePath: 'hooks/frontmatter.ts',
+    targetPath: 'hooks/frontmatter.ts',
+    dependencies: ['markdown'],
+  },
+  longpress: {
+    name: 'useLongPress',
+    description: 'Hook to detect a long press on an element',
+    category: 'util',
+    sourcePath: 'hooks/use-long-press.ts',
+    targetPath: 'hooks/use-long-press.ts',
     dependencies: [],
   },
 
@@ -80,11 +96,27 @@ export const REGISTRY: Record<string, InstallableItem> = {
   },
   link: {
     name: 'link',
-    description: 'Link component for navigating to vault notes tooltips',
+    description: 'Link to a vault note (optionally created from a template), an URL or an action, with long press',
     category: 'component',
     sourcePath: 'components/shared/link.tsx',
     targetPath: 'components/shared/link.tsx',
-    dependencies: ['classmerge', 'files'],
+    dependencies: ['classmerge', 'classvariants', 'files', 'longpress'],
+  },
+  toolbar: {
+    name: 'toolbar',
+    description: "Bar pinned to the top of the note's pane (needs the .pc-toolbar-host rules in styles.css)",
+    category: 'component',
+    sourcePath: 'components/shared/toolbar.tsx',
+    targetPath: 'components/shared/toolbar.tsx',
+    dependencies: ['classmerge'],
+  },
+  contextmenu: {
+    name: 'contextMenu',
+    description: 'Button that opens a menu of actions with icons and dividers',
+    category: 'component',
+    sourcePath: 'components/shared/context-menu.tsx',
+    targetPath: 'components/shared/context-menu.tsx',
+    dependencies: ['classmerge', 'classvariants'],
   },
 
   // Views

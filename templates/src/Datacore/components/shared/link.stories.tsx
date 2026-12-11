@@ -3,38 +3,60 @@ import { Link } from './link'
 export const LinkStories = () => {
   return (
     <>
-      <h2>Basic Links (using path):</h2>
+      <h2>Variants:</h2>
       <div className="flex flex-col gap-2">
-        <Link path="some/note/path">Click me</Link>
-        <Link path="another/note">Another note</Link>
-        <Link path="daily/2024-01-01">Daily note</Link>
-        <Link path="projects/my-project">Project note</Link>
-      </div>
-
-      <h2>Links with Custom Display:</h2>
-      <div className="flex flex-col gap-2">
-        <Link path="some/note/path">Custom display text</Link>
-        <Link path="another/note">Different label than path</Link>
-      </div>
-
-      <h2>Custom Styling with className:</h2>
-      <div className="flex flex-col gap-2">
-        <Link path="some/note/path" className="text-red-500 font-bold">
-          Red and bold link
+        <Link path="Welcome.md">Default</Link>
+        <Link path="Welcome.md" variant="plain">
+          Plain
         </Link>
-        <Link path="some/note/path" className="text-blue-600 underline">
-          Blue underlined link
-        </Link>
-        <Link path="some/note/path" className="text-green-700 italic">
-          Green italic link
+        <Link path="Welcome.md" variant="button" className="w-fit">
+          Button
         </Link>
       </div>
 
-      <h2>Different Vault Paths:</h2>
+      <h2>Sizes:</h2>
       <div className="flex flex-col gap-2">
-        <Link path="notes/meeting-notes">Meeting notes</Link>
-        <Link path="references/books/sapiens">Book reference</Link>
-        <Link path="work/projects/2024-q1">Quarterly project</Link>
+        <Link path="Welcome.md" size="sm">
+          Small
+        </Link>
+        <Link path="Welcome.md">Default</Link>
+        <Link path="Welcome.md" size="lg">
+          Large
+        </Link>
+      </div>
+
+      <h2>With icon:</h2>
+      <div className="flex flex-col gap-2">
+        <Link path="Welcome.md" icon="file-text">
+          Note with icon
+        </Link>
+        <Link path="Welcome.md" icon="loader" iconClassName="animate-spin">
+          Spinning icon
+        </Link>
+      </div>
+
+      <h2>External URL and action:</h2>
+      <div className="flex flex-col gap-2">
+        <Link href="https://obsidian.md" icon="external-link">
+          Obsidian website
+        </Link>
+        <Link onClick={() => console.log('Clicked')} icon="mouse-pointer-click">
+          Run an action
+        </Link>
+        <Link
+          path="Welcome.md"
+          onLongPress={() => console.log('Long press')}
+          tooltip="Hold to run the long press action"
+        >
+          Click to open, hold for an action
+        </Link>
+      </div>
+
+      <h2>Create the note if it does not exist:</h2>
+      <div className="flex flex-col gap-2">
+        <Link path="Papacore link story.md" createIfNotExists>
+          Create an empty note
+        </Link>
       </div>
     </>
   )
