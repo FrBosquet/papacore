@@ -27,7 +27,7 @@ export default function MyView() {
 
 ## Variants
 
-The Button component supports three visual variants:
+The Button component supports four visual variants:
 
 ### Default (Primary)
 
@@ -43,7 +43,7 @@ Styled with the accent theme color, suitable for primary actions.
 <Button variant="secondary">Secondary Button</Button>
 ```
 
-Styled with the contrast theme color, suitable for secondary actions.
+Styled like Obsidian's normal buttons, suitable for secondary actions.
 
 ### Warning
 
@@ -51,7 +51,15 @@ Styled with the contrast theme color, suitable for secondary actions.
 <Button variant="warning">Delete</Button>
 ```
 
-Styled in red, suitable for destructive or warning actions.
+Styled with Obsidian's error color, suitable for destructive or warning actions.
+
+### Ghost
+
+```tsx
+<Button variant="ghost">Cancel</Button>
+```
+
+Transparent, with muted text, suitable for low-emphasis actions and toolbars.
 
 ## Sizes
 
@@ -238,4 +246,4 @@ The Button follows your Obsidian theme through the semantic colors defined in th
 | `warning` | `bg-danger` (`--background-modifier-error`) | `text-on-accent` |
 | `ghost` | transparent | `text-muted` (`--text-muted`) |
 
-If your project was created before these colors existed, copy the `@theme inline` block from the template's `styles.css` into yours.
+See [Theme Colors](../guides/theme-colors.md) for the full list, and for projects created before these colors existed.

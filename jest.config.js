@@ -11,6 +11,9 @@ export default {
       'ts-jest',
       {
         useESM: true,
+        // Template sources use Obsidian globals (dc, alert...): they are
+        // type-checked with templates/src/tsconfig.json (pnpm typecheck:templates)
+        diagnostics: { exclude: ['**/templates/src/**'] },
         tsconfig: {
           rootDir: '.',
           target: 'ES2022',
