@@ -2,7 +2,14 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [v0.3.0](https://github.com/FrBosquet/papacore/compare/v0.2.4...v0.3.0)
+
+- Port the remaining generic pieces from my-vault and document them [`c189fe8`](https://github.com/FrBosquet/papacore/commit/c189fe869f5a332aaf2fe2f685e6386347503d28)
+- Follow the Obsidian theme in templates and port reusable components from my-vault [`6c5c6f0`](https://github.com/FrBosquet/papacore/commit/6c5c6f038a1e10a4124fb35009232a0324e2e452)
+
 #### [v0.2.4](https://github.com/FrBosquet/papacore/compare/v0.2.3...v0.2.4)
+
+> 10 December 2026
 
 - Fix: broken doc examples and remove Docusaurus boilerplate [`d6b9aec`](https://github.com/FrBosquet/papacore/commit/d6b9aecb15fca923f67cadf36a608e1b3ddcde3a)
 - Fix: type errors in template sources [`c615a58`](https://github.com/FrBosquet/papacore/commit/c615a58cec91eb1c7de87bc3d10c9722b2943e96)
