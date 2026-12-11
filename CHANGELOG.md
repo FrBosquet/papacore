@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [v0.3.1](https://github.com/FrBosquet/papacore/compare/v0.3.0...v0.3.1)
+
+- Make new projects depend on the papacore version that creates them [`6006267`](https://github.com/FrBosquet/papacore/commit/6006267ef5305da00153d0f357c5c8ae604e018b)
+
 #### [v0.3.0](https://github.com/FrBosquet/papacore/compare/v0.2.4...v0.3.0)
+
+> 11 December 2026
 
 - Port the remaining generic pieces from my-vault and document them [`c189fe8`](https://github.com/FrBosquet/papacore/commit/c189fe869f5a332aaf2fe2f685e6386347503d28)
 - Follow the Obsidian theme in templates and port reusable components from my-vault [`6c5c6f0`](https://github.com/FrBosquet/papacore/commit/6c5c6f038a1e10a4124fb35009232a0324e2e452)
