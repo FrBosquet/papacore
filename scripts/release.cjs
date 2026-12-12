@@ -43,10 +43,9 @@ run(`npm version ${versionType}`, `Bumping ${versionType} version`);
 const updatedPackageJson = JSON.parse(readFileSync('./package.json', 'utf-8'));
 const newVersion = updatedPackageJson.version;
 
-// 5. Push tags and commits
+// 5. Push tags and commits. The pushed tag triggers the "Publish to npm"
+// GitHub Actions workflow, which publishes with npm trusted publishing.
 run('git push && git push --tags', 'Pushing to remote');
 
-// 6. Publish to npm
-run('pnpm publish --access public', 'Publishing to npm');
-
-console.log(`\n✓ Successfully released v${newVersion}! 🎉\n`);
+console.log(`\n✓ Pushed v${newVersion}. GitHub Actions publishes it to npm.`);
+console.log('  Follow it with: gh run watch\n');

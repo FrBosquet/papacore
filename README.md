@@ -96,10 +96,11 @@ Docs site (Docusaurus): `pnpm docs:dev`, `pnpm docs:build`.
 - Commit
 - Run `pnpm release <patch|minor|major>`
 - The script will:
+  - Run the tests and build
   - Update the changelog
   - Bump the version
-  - Publish to npm
-  - Push the changes to the remote repository
+  - Push the commit and the version tag
+- The pushed tag runs the `Publish to npm` GitHub Actions workflow (`.github/workflows/publish.yml`), which publishes with npm trusted publishing. No npm login or token is needed
 
 ## License
 
