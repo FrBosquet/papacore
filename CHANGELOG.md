@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [v0.3.3](https://github.com/FrBosquet/papacore/compare/v0.3.2...v0.3.3)
+
+- Publish to npm from GitHub Actions with trusted publishing [`ee2b1c5`](https://github.com/FrBosquet/papacore/commit/ee2b1c5556f9d3ba4d373e0caa6e3ec51360425a)
+
 #### [v0.3.2](https://github.com/FrBosquet/papacore/compare/v0.3.1...v0.3.2)
+
+> 12 December 2026
 
 - Copy the stylesheet to the CSS snippet in papacore copy [`26e3d9f`](https://github.com/FrBosquet/papacore/commit/26e3d9f6e59d501d061b02fc2b7804ac6d5fc404)
 - Add Papacore branding to the docs site and tidy the template [`9617f94`](https://github.com/FrBosquet/papacore/commit/9617f9486dc19827cb53aedf543cca8f22dde3f3)
