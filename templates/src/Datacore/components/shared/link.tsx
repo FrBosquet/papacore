@@ -31,10 +31,18 @@ export type Props = {
   size?: Parameters<typeof getVariant>[1]
   onLongPress?: () => void | Promise<void>
 } & (
-  /** External URL, opened in the browser */
-  | { path?: never; onClick?: never; href: string }
-  /** Vault file path with extension, e.g. `Notes/Hello.md` */
-  | { path: string; onClick?: never; href?: never }
+  | {
+      /** External URL, opened in the browser */
+      href: string
+      path?: never
+      onClick?: never
+    }
+  | {
+      /** Vault file path with extension, e.g. `Notes/Hello.md` */
+      path: string
+      onClick?: never
+      href?: never
+    }
   | { path?: never; onClick: (e: MouseEvent) => void; href?: never }
 ) &
   (

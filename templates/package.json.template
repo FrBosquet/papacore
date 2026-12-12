@@ -7,8 +7,6 @@
     "dev": "papacore dev",
     "build": "papacore build",
     "copy": "papacore copy",
-    "build:css": "postcss src/styles.css -o dist/styles.css --minify",
-    "build:css:watch": "postcss src/styles.css -o dist/styles.css --watch",
     "config": "papacore config"
   },
   "keywords": [
