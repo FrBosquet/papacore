@@ -47,15 +47,21 @@ export class Installer {
       console.log(`\nCopying files from ${this.distDir} to ${this.targetVault}...`);
     }
 
-    // Copy all files from dist to target
+    // Copy all files from dist to target. The stylesheet goes to the
+    // papacore CSS snippet, like dev and build-css do, not to the vault root.
     fs.readdirSync(this.distDir).forEach((item) => {
       const srcPath = path.join(this.distDir, item);
-      const destPath = path.join(this.targetVault, item);
+      const destPath =
+        item === 'styles.css'
+          ? path.join(this.targetVault, '.obsidian', 'snippets', 'papacore.css')
+          : path.join(this.targetVault, item);
+
+      if (item === 'styles.css') ensureDir(path.dirname(destPath));
 
       copyRecursive(srcPath, destPath);
 
       if (this.verbose) {
-        console.log(`Copied: ${item}`);
+        console.log(`Copied: ${path.relative(this.targetVault, destPath)}`);
       }
     });
 

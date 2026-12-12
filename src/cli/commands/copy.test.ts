@@ -49,4 +49,25 @@ describe('copyCommand', () => {
       fs.readFileSync(path.join(vaultDir, 'Datacore', 'views', 'View.jsx'), 'utf8')
     ).toBe('return {}');
   });
+
+  it('copies the stylesheet to the papacore CSS snippet, not the vault root', async () => {
+    const projectDir = path.join(tmpDir, 'project');
+    const vaultDir = path.join(tmpDir, 'vault');
+
+    fs.mkdirSync(path.join(projectDir, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(projectDir, 'dist', 'styles.css'), '.a{}');
+    fs.writeFileSync(
+      path.join(projectDir, 'papacore.json'),
+      JSON.stringify({ targetVault: vaultDir })
+    );
+
+    process.chdir(projectDir);
+    await copyCommand({ skipConfirmation: true });
+
+    expect(exitCodes).toEqual([]);
+    expect(
+      fs.readFileSync(path.join(vaultDir, '.obsidian', 'snippets', 'papacore.css'), 'utf8')
+    ).toBe('.a{}');
+    expect(fs.existsSync(path.join(vaultDir, 'styles.css'))).toBe(false);
+  });
 });

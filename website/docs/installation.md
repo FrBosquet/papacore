@@ -85,7 +85,7 @@ Alternatively, you can manually create `papacore.json`:
 
 Papacore generates a CSS file that needs to be enabled in Obsidian:
 
-1. `papacore dev` copies the CSS file to: `[your-vault]/.obsidian/snippets/papacore.css`
+1. `papacore dev` and `papacore copy` copy the CSS file to: `[your-vault]/.obsidian/snippets/papacore.css`
 2. In Obsidian, go to **Settings → Appearance → CSS Snippets**
 3. Click the refresh icon
 4. Enable the `papacore` snippet

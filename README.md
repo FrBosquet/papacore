@@ -20,7 +20,7 @@ npm run dev                   # build, watch and copy to the vault
 Then in Obsidian:
 
 1. Enable the **Datacore** community plugin.
-2. Go to Settings -> Appearance -> CSS snippets and enable the `papacore` snippet (it is copied to `.obsidian/snippets/` by `papacore dev`).
+2. Go to Settings -> Appearance -> CSS snippets and enable the `papacore` snippet (it is copied to `.obsidian/snippets/` by `papacore dev` and `papacore copy`).
 3. Embed the sample view in any note:
 
 ````md

@@ -69,7 +69,7 @@ C:\Users\john\Documents\MyVault
 
 The vault path is used by:
 
-- `papacore copy` - Copies built files to `[vault]/Datacore/`
+- `papacore copy` - Copies built files to `[vault]/Datacore/` and the CSS to `[vault]/.obsidian/snippets/papacore.css`
 - [`papacore dev`](./dev.md) - Auto-installs during development
 
 ## Manual Configuration
