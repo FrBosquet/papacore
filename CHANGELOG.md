@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [v0.4.0](https://github.com/FrBosquet/papacore/compare/v0.3.3...v0.4.0)
+
+- Resolve tsconfig path aliases at build time [`d844f46`](https://github.com/FrBosquet/papacore/commit/d844f466483b2400dace2ae6884822c1716f905e)
+
 #### [v0.3.3](https://github.com/FrBosquet/papacore/compare/v0.3.2...v0.3.3)
+
+> 12 December 2026
 
 - Publish to npm from GitHub Actions with trusted publishing [`ee2b1c5`](https://github.com/FrBosquet/papacore/commit/ee2b1c5556f9d3ba4d373e0caa6e3ec51360425a)
 
