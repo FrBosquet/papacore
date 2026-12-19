@@ -16,7 +16,12 @@
     "declaration": false,
     "types": [
       "papacore"
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "./src/Datacore/*"
+      ]
+    }
   },
   "include": [
     "src/**/*"

@@ -71,6 +71,28 @@ TypeScript configuration:
 - Module: ESNext
 - Target: ES2022
 - Strict type checking enabled
+- `@/*` import alias
+
+#### Import aliases
+
+`@/` points to `src/Datacore/`, so imports don't depend on how deep a file is:
+
+```tsx
+import { Button } from '@/components/shared/button';
+import { classMerge } from '@/utils/classMerge';
+```
+
+Papacore resolves the aliases in `compilerOptions.paths` when it builds, so you can add your own. They must point to files inside `src/`. To use `@/` in a project created before this option existed, update papacore and add it to your `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/Datacore/*"]
+    }
+  }
+}
+```
 
 ### Biome (optional)
 

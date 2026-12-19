@@ -1,4 +1,32 @@
+const fs = require('fs');
 const nodePath = require('path');
+const { createPathsMatcher, getTsconfig } = require('get-tsconfig');
+
+const EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
+
+// Find the source file an extensionless path points to
+function findSourceFile(absolutePath) {
+  return [absolutePath, ...EXTENSIONS.map((ext) => absolutePath + ext)].find(
+    (candidate) =>
+      /\.[jt]sx?$/.test(candidate) &&
+      !candidate.endsWith('.d.ts') &&
+      fs.existsSync(candidate)
+  );
+}
+
+// Resolve an import through the `paths` of the closest tsconfig.json. Only
+// files inside src/ count: anything else (packages, types) is not an alias.
+function resolveAlias(source, currentFile) {
+  const tsconfig = getTsconfig(nodePath.dirname(currentFile));
+  const matchPaths = tsconfig && createPathsMatcher(tsconfig);
+  if (!matchPaths) return undefined;
+
+  const srcRoot = currentFile.substring(0, currentFile.indexOf('/src/') + 5);
+
+  return matchPaths(source)
+    .map(findSourceFile)
+    .find((file) => file && nodePath.normalize(file).startsWith(srcRoot));
+}
 
 module.exports = function ({ types: t }) {
   return {
@@ -71,28 +99,22 @@ module.exports = function ({ types: t }) {
           return;
         }
 
-        // Resolve relative imports to paths absolute from the dist folder root
-        if (source.startsWith('.')) {
-          const currentFile = state.file.opts.filename;
-          const currentDir = nodePath.dirname(currentFile);
+        // Resolve relative and aliased imports to paths from the dist folder root
+        const currentFile = state.file.opts.filename;
+        let absolutePath;
 
-          // Resolve to absolute path
-          let absolutePath = nodePath.resolve(currentDir, source);
+        if (source.startsWith('.')) {
+          absolutePath = nodePath.resolve(nodePath.dirname(currentFile), source);
 
           // Add extension if missing
           if (!nodePath.extname(absolutePath)) {
-            // Try to find the actual file
-            if (require('fs').existsSync(absolutePath + '.tsx')) {
-              absolutePath = absolutePath + '.tsx';
-            } else if (require('fs').existsSync(absolutePath + '.ts')) {
-              absolutePath = absolutePath + '.ts';
-            } else if (require('fs').existsSync(absolutePath + '.jsx')) {
-              absolutePath = absolutePath + '.jsx';
-            } else if (require('fs').existsSync(absolutePath + '.js')) {
-              absolutePath = absolutePath + '.js';
-            }
+            absolutePath = findSourceFile(absolutePath) ?? absolutePath;
           }
+        } else {
+          absolutePath = resolveAlias(source, currentFile);
+        }
 
+        if (absolutePath) {
           // Map source extensions to output extensions
           // .tsx -> .jsx, .ts -> .js
           let targetOutput = absolutePath

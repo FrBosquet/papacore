@@ -20,7 +20,7 @@ npx papacore install classVariants   # also installs classMerge
 npx papacore install button
 ```
 
-Imports use relative paths: Papacore has no `@/` alias.
+This guide uses relative imports. New projects can also use the [`@/` alias](../cli/init.md#import-aliases): `@/utils/classMerge` instead of `../../utils/classMerge`.
 
 ## Creating a Simple Component
 
